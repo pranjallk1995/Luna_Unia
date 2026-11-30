@@ -84,13 +84,14 @@ LUNA_APPS: tuple[LunaApp, ...] = (
     LunaApp(
         key="sentia",
         name="Luna Sentia",
-        description="Shared PostgreSQL, Ollama models, the image model, and single sign-on for every app. Opens user settings; Adminer browses the databases, and the monitor shows model calls and the GPU.",
+        description="Shared PostgreSQL, Ollama models, the image model, and single sign-on for every app. Opens user settings; Adminer browses the databases, the monitor shows model calls and the GPU, and SonarQube every app's code quality.",
         checks=(
             ("Sign-on", "http://luna-sentia-auth:8000/health"),
             ("Adminer", "http://luna-sentia-adminer:8080/"),
             ("Models", "http://luna-sentia-ollama:11434/api/version"),
             ("Monitor", "http://luna-sentia-monitor:8000/health"),
             ("Images", "http://luna-sentia-imagegen:8000/health"),
+            ("SonarQube", "http://luna-sentia-sonarqube:9000/api/system/status"),
         ),
         url="http://localhost:19000",
     ),
@@ -140,13 +141,23 @@ class UIConfig:
         return url
 
     @staticmethod
-    def monitor_url() -> str:
-        """Luna Sentia's model monitor: LUNASENTIA_MONITOR_URL, or its localhost port."""
-        url = (os.getenv("LUNASENTIA_MONITOR_URL", "").strip() or "http://localhost:19003").rstrip("/")
+    def sentia_url(variable: str, default: str) -> str:
+        """One of Luna Sentia's own pages: the address in ``variable``, or its localhost port."""
+        url = (os.getenv(variable, "").strip() or default).rstrip("/")
         parsed = urlparse(url)
         if parsed.scheme not in {"http", "https"} or not parsed.netloc:
-            raise RuntimeError("LUNASENTIA_MONITOR_URL must be a valid HTTP(S) URL.")
+            raise RuntimeError(f"{variable} must be a valid HTTP(S) URL.")
         return url
+
+    @classmethod
+    def monitor_url(cls) -> str:
+        """Luna Sentia's model monitor: LUNASENTIA_MONITOR_URL, or its localhost port."""
+        return cls.sentia_url("LUNASENTIA_MONITOR_URL", "http://localhost:19003")
+
+    @classmethod
+    def sonar_url(cls) -> str:
+        """Luna Sentia's SonarQube, every app's code quality: LUNASENTIA_SONAR_URL, or its localhost port."""
+        return cls.sentia_url("LUNASENTIA_SONAR_URL", "http://localhost:19002")
 
     @classmethod
     def from_env(cls) -> "UIConfig":
@@ -158,10 +169,10 @@ class UIConfig:
         )
         sso = SSOConfig.from_env()
         apps = tuple(
-            # Sentia's card opens its user settings, with links to Adminer (LUNASENTIA_URL)
-            # and the model monitor (LUNASENTIA_MONITOR_URL).
+            # Sentia's card opens its user settings, with links to Adminer (LUNASENTIA_URL), the model
+            # monitor (LUNASENTIA_MONITOR_URL) and SonarQube (LUNASENTIA_SONAR_URL).
             replace(app, url=f"{sso.public_url}/admin",
-                    also=(("Adminer", cls.app_url(app)), ("Monitor", cls.monitor_url())))
+                    also=(("Adminer", cls.app_url(app)), ("Monitor", cls.monitor_url()), ("SonarQube", cls.sonar_url())))
             if app.key == "sentia"
             else replace(app, url=cls.app_url(app))
             for app in LUNA_APPS
