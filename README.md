@@ -51,7 +51,7 @@ The [wiki](https://github.com/pranjallk1995/Luna_Unia/wiki) has the full referen
 | [Architecture](https://github.com/pranjallk1995/Luna_Unia/wiki/Architecture) | How detection works, who sees what, adding an app |
 | [Development](https://github.com/pranjallk1995/Luna_Unia/wiki/Development) | Development workflow and tests |
 
-The UI follows [UI_STYLE_GUIDE.md](UI_STYLE_GUIDE.md).
+The UI follows the shared [Luna UI style guide](https://github.com/pranjallk1995/Luna_Sentia/blob/main/UI_STYLE_GUIDE.md) in Luna Sentia.
 
 ## Releases and development
 
