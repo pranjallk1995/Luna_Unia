@@ -21,7 +21,7 @@ x-update: &update
     delay: 5s
 
 x-ui: &ui
-  image: ghcr.io/pranjallk1995/luna-unia-ui:${LUNA_IMAGE_TAG:-v2.1.0}
+  image: ghcr.io/pranjallk1995/luna-unia-ui:${LUNA_IMAGE_TAG:-v2.1.1}
   working_dir: /workspace/ui
   environment:
     LUNA_SSO_INTERNAL_URL: ${LUNA_SSO_INTERNAL_URL:-http://luna-sentia-auth:8000}
