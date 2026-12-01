@@ -75,8 +75,8 @@ class AppUrlTests(unittest.TestCase):
         with patch.dict(os.environ, {**BASE_ENV, "LUNAUNIA_URL_TEMPLATE": "https://{app}.example.com"}, clear=True):
             sentia = UIConfig.from_env().apps[-1]
         self.assertEqual(sentia.url, "https://auth.example.com/admin")
-        self.assertEqual(sentia.also, (("Adminer", "http://localhost:19000"), ("Monitor", "http://localhost:19003"),
-                                       ("SonarQube", "http://localhost:19002")))
+        self.assertEqual(sentia.also, (("Adminer", "http://localhost:19000"), ("Monitor", "http://localhost:19002"),
+                                       ("SonarQube", "http://localhost:19003")))
         overrides = {"LUNASENTIA_URL": "https://db.example.com/", "LUNASENTIA_MONITOR_URL": "https://monitor.example.com/",
                      "LUNASENTIA_SONAR_URL": "https://sonar.example.com/"}
         with patch.dict(os.environ, {**BASE_ENV, **overrides}, clear=True):

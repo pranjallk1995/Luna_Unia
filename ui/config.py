@@ -152,12 +152,12 @@ class UIConfig:
     @classmethod
     def monitor_url(cls) -> str:
         """Luna Sentia's model monitor: LUNASENTIA_MONITOR_URL, or its localhost port."""
-        return cls.sentia_url("LUNASENTIA_MONITOR_URL", "http://localhost:19003")
+        return cls.sentia_url("LUNASENTIA_MONITOR_URL", "http://localhost:19002")
 
     @classmethod
     def sonar_url(cls) -> str:
         """Luna Sentia's SonarQube, every app's code quality: LUNASENTIA_SONAR_URL, or its localhost port."""
-        return cls.sentia_url("LUNASENTIA_SONAR_URL", "http://localhost:19002")
+        return cls.sentia_url("LUNASENTIA_SONAR_URL", "http://localhost:19003")
 
     @classmethod
     def from_env(cls) -> "UIConfig":
