@@ -1,0 +1,71 @@
+# Luna Unia as a Docker Swarm stack: what ./Luna_Sentia/luna.sh start deploys when Swarm is on.
+#
+# The page runs twice, a master (luna-unia-ui) and a backup (luna-unia-ui-backup): Sentia's proxy sends every
+# request to the master and falls over to the backup only while the master is down or being replaced, so
+# updating Unia never shows an error page.
+# An update starts the new page first and stops the old one when the new one is healthy, and rolls back if
+# it never is.
+#
+# Ports are the proxy's (127.0.0.1:42069 for the page): Swarm can only publish on
+# every interface, so the stack publishes none. docker-compose.yaml still serves ./luna.sh start --watch.
+
+x-update: &update
+  update_config:
+    order: start-first
+    failure_action: rollback
+    monitor: 30s
+  rollback_config:
+    order: start-first
+  restart_policy:
+    condition: any
+    delay: 5s
+
+x-ui: &ui
+  image: ghcr.io/pranjallk1995/luna-unia-ui:${LUNA_IMAGE_TAG:-v2.0.2}
+  working_dir: /workspace/ui
+  environment:
+    LUNA_SSO_INTERNAL_URL: ${LUNA_SSO_INTERNAL_URL:-http://luna-sentia-auth:8000}
+    LUNA_SSO_URL: ${LUNA_SSO_URL:-http://localhost:19001}
+    LUNAFIORA_URL: ${LUNAFIORA_URL:-}
+    LUNALEXIA_URL: ${LUNALEXIA_URL:-}
+    LUNALUMIA_URL: ${LUNALUMIA_URL:-}
+    LUNASENTIA_MONITOR_URL: ${LUNASENTIA_MONITOR_URL:-}
+    LUNASENTIA_SONAR_URL: ${LUNASENTIA_SONAR_URL:-}
+    LUNASENTIA_URL: ${LUNASENTIA_URL:-}
+    LUNAUNIA_ALLOWED_EMAILS: ${LUNAUNIA_ALLOWED_EMAILS:-}
+    LUNAUNIA_URL_TEMPLATE: ${LUNAUNIA_URL_TEMPLATE:-}
+    LUNAVIBIA_URL: ${LUNAVIBIA_URL:-}
+    LUNAVISIA_URL: ${LUNAVISIA_URL:-}
+    LUNAVITA_URL: ${LUNAVITA_URL:-}
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/health', timeout=2)"]
+    interval: 10s
+    timeout: 5s
+    retries: 5
+    start_period: 10s
+
+services:
+  # The master: every request goes here while it is healthy.
+  ui:
+    <<: *ui
+    networks:
+      sentia_network:
+        aliases: [luna-unia-ui]
+    deploy:
+      replicas: 1
+      <<: *update
+
+  # The backup: the same page, serving only while the master is down or being replaced.
+  ui-backup:
+    <<: *ui
+    networks:
+      sentia_network:
+        aliases: [luna-unia-ui-backup]
+    deploy:
+      replicas: 1
+      <<: *update
+
+networks:
+  sentia_network:
+    external: true
+    name: luna_sentia_network
