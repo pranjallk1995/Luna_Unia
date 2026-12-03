@@ -73,6 +73,7 @@ LUNA_APPS: tuple[LunaApp, ...] = (
     _app("fiora", "Luna Fiora", "Personal finance from bank messages: income, spending, savings, categories, and cash flow by month.", 18500),
     _app("lexia", "Luna Lexia", "Vault for payslips, statements, and tax proofs, read and classified locally with their details extracted.", 18501),
     _app("vibia", "Luna Vibia", "Music library that listens to every track, captions and tags it, and builds playlists for a mood.", 18504),
+    _app("eurekia", "Luna Eurekia", "Chapters and summaries of your AI conversations, stored from a chat, to read and to search by meaning.", 18508),
     LunaApp(
         key="socia",
         name="Luna Socia",
