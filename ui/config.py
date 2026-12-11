@@ -85,10 +85,11 @@ LUNA_APPS: tuple[LunaApp, ...] = (
     LunaApp(
         key="sentia",
         name="Luna Sentia",
-        description="Shared PostgreSQL, Ollama models, the image model, and single sign-on for every app. Opens user settings; Adminer browses the databases, the monitor shows model calls and the GPU, and SonarQube every app's code quality.",
+        description="Shared PostgreSQL, the Neo4j graph, Ollama models, the image model, and single sign-on for every app. Opens user settings; Adminer browses the databases, Graph opens Neo4j Browser, the monitor shows model calls and the GPU, and SonarQube every app's code quality.",
         checks=(
             ("Sign-on", "http://luna-sentia-auth:8000/health"),
             ("Adminer", "http://luna-sentia-adminer:8080/"),
+            ("Graph", "http://luna-sentia-graph:7474/"),
             ("Models", "http://luna-sentia-ollama:11434/api/version"),
             ("Monitor", "http://luna-sentia-monitor:8000/health"),
             ("Images", "http://luna-sentia-imagegen:8000/health"),
@@ -156,6 +157,11 @@ class UIConfig:
         return cls.sentia_url("LUNASENTIA_MONITOR_URL", "http://localhost:19002")
 
     @classmethod
+    def graph_url(cls) -> str:
+        """Luna Sentia's Neo4j Browser, the shared graph: LUNASENTIA_GRAPH_URL, or its localhost port."""
+        return cls.sentia_url("LUNASENTIA_GRAPH_URL", "http://localhost:19474")
+
+    @classmethod
     def sonar_url(cls) -> str:
         """Luna Sentia's SonarQube, every app's code quality: LUNASENTIA_SONAR_URL, or its localhost port."""
         return cls.sentia_url("LUNASENTIA_SONAR_URL", "http://localhost:19003")
@@ -170,10 +176,11 @@ class UIConfig:
         )
         sso = SSOConfig.from_env()
         apps = tuple(
-            # Sentia's card opens its user settings, with links to Adminer (LUNASENTIA_URL), the model
-            # monitor (LUNASENTIA_MONITOR_URL) and SonarQube (LUNASENTIA_SONAR_URL).
+            # Sentia's card opens its user settings, with links to Adminer (LUNASENTIA_URL), Neo4j Browser
+            # (LUNASENTIA_GRAPH_URL), the model monitor (LUNASENTIA_MONITOR_URL) and SonarQube (LUNASENTIA_SONAR_URL).
             replace(app, url=f"{sso.public_url}/admin",
-                    also=(("Adminer", cls.app_url(app)), ("Monitor", cls.monitor_url()), ("SonarQube", cls.sonar_url())))
+                    also=(("Adminer", cls.app_url(app)), ("Graph", cls.graph_url()), ("Monitor", cls.monitor_url()),
+                          ("SonarQube", cls.sonar_url())))
             if app.key == "sentia"
             else replace(app, url=cls.app_url(app))
             for app in LUNA_APPS

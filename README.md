@@ -18,6 +18,8 @@ with the shared sign-in, so you never sign in twice.
   checks every 15 seconds, or at once with **Check again**.
 - **One click in:** a running app's card opens it, already signed in.
 - **Only what you can use:** apps the owner hid are left out, and only the owner sees Sentia and Luna Socia.
+- **Sentia's tools in one place:** Sentia's card opens its user settings, with links to Adminer, Neo4j Browser
+  (Graph, the shared graph), the model monitor and SonarQube.
 - **Nothing stored:** a UI only, with no database, no MCP server and no model calls. It never reads the apps' data,
   only whether they answer.
 
