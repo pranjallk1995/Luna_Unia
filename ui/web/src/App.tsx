@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 
 import { Brand, ForbiddenPage, SignInPage, UnreachablePage } from "./components/Gate";
 import { request, useSession } from "./http";
-import { messageOf } from "./lib";
+import { iconUrl, messageOf } from "./lib";
 
 type Settings = { version: string; refresh_seconds: number };
 
@@ -21,11 +21,11 @@ type Stack = {
   also: { name: string; url: string; host: string }[];
 };
 
-function Card({ stack }: { stack: Stack }) {
+function Card({ stack, version }: { stack: Stack; version: string }) {
   const body = (
     <>
       <div className="lu-top">
-        <img className="lu-icon" src={`/apps/${stack.key}.png`} alt="" />
+        <img className="lu-icon" src={iconUrl(stack.key, version)} alt="" />
         <div className="lu-heading">
           <span className="lu-name">
             {stack.name}
@@ -160,7 +160,7 @@ function Workspace({ logoutUrl, settings }: { logoutUrl: string; settings: Setti
           </div>
           <div className="lu-grid">
             {apps.map((stack) => (
-              <Card stack={stack} key={stack.key} />
+              <Card stack={stack} version={settings.version} key={stack.key} />
             ))}
           </div>
         </>

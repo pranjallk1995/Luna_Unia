@@ -21,3 +21,12 @@ export function remember(key: string, value: string): void {
     // A private window may refuse storage; the choice just lasts until reload.
   }
 }
+
+/**
+ * An app's icon, addressed by this Unia's release: a proxy such as Cloudflare may keep files for hours whatever the
+ * page says, so a new release must never reuse an icon, or a missing one, from the last.
+ */
+export function iconUrl(key: string, version: string): string {
+  const path = `/apps/${encodeURIComponent(key)}.png`;
+  return version ? `${path}?v=${encodeURIComponent(version)}` : path;
+}
