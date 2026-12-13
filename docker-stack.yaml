@@ -21,13 +21,13 @@ x-update: &update
     delay: 5s
 
 x-ui: &ui
-  image: ghcr.io/pranjallk1995/luna-unia-ui:${LUNA_IMAGE_TAG:-v2.3.0}
+  image: ghcr.io/pranjallk1995/luna-unia-ui:${LUNA_IMAGE_TAG:-v2.3.1}
   working_dir: /workspace/ui
   environment:
     LUNA_SSO_INTERNAL_URL: ${LUNA_SSO_INTERNAL_URL:-http://luna-sentia-auth:8000}
     LUNA_SSO_URL: ${LUNA_SSO_URL:-http://localhost:19001}
     LUNAFIORA_URL: ${LUNAFIORA_URL:-}
-    LUNAEUREKIA_URL: ${LUNAEUREKIA_URL:-}
+    LUNASCIENTIA_URL: ${LUNASCIENTIA_URL:-}
     LUNALEXIA_URL: ${LUNALEXIA_URL:-}
     LUNALUMIA_URL: ${LUNALUMIA_URL:-}
     LUNASENTIA_GRAPH_URL: ${LUNASENTIA_GRAPH_URL:-}

@@ -1,7 +1,7 @@
 services:
   ui:
     build: ./ui
-    image: ghcr.io/pranjallk1995/luna-unia-ui:${LUNA_IMAGE_TAG:-v2.3.0}
+    image: ghcr.io/pranjallk1995/luna-unia-ui:${LUNA_IMAGE_TAG:-v2.3.1}
     working_dir: /workspace/ui
     restart: unless-stopped
     environment:
@@ -14,7 +14,7 @@ services:
       LUNAVITA_URL: ${LUNAVITA_URL:-}
       LUNALUMIA_URL: ${LUNALUMIA_URL:-}
       LUNAFIORA_URL: ${LUNAFIORA_URL:-}
-      LUNAEUREKIA_URL: ${LUNAEUREKIA_URL:-}
+      LUNASCIENTIA_URL: ${LUNASCIENTIA_URL:-}
       LUNALEXIA_URL: ${LUNALEXIA_URL:-}
       LUNAVIBIA_URL: ${LUNAVIBIA_URL:-}
       LUNASENTIA_URL: ${LUNASENTIA_URL:-}
